@@ -1,22 +1,21 @@
 @page "{genre?}"
 @model MovieCatalog.Pages.Genres.InfoModel
-@{
-    ViewData["Title"] = "Жанри";
-}
+@{ ViewData["Title"] = "Жанри"; }
 <h1 class="mb-4">Жанри</h1>
+@if (!string.IsNullOrWhiteSpace(Model.Genre))
+{
+    <a asp-page="/Genres/Info" asp-route-genre="" class="d-inline-block mb-3">← Усі жанри</a>
+}
 <div class="card p-4">
-@if (string.IsNullOrWhiteSpace(Model.Genre))
+<div class="table-responsive">
+<table class="table table-striped align-middle mb-0">
+<thead><tr><th>Назва</th><th>Опис</th><th>Фільмів</th></tr></thead>
+<tbody>
+@foreach (var g in Model.Genres)
 {
-    <p>Оберіть жанр або додайте його назву до URL.</p>
+    <tr><td><a asp-page="/Genres/Info" asp-route-genre="@g.Name">@g.Name</a></td><td>@g.Description</td><td>@g.Count</td></tr>
 }
-else
-{
-    <h2 class="h4">Інформація про: @Model.Genre</h2>
-}
-<div class="d-flex gap-2 flex-wrap mt-3">
-    @foreach (var item in new[] { "Драма", "Фантастика", "Пригоди", "Комедія", "Детектив" })
-    {
-        <a class="btn btn-outline-secondary" asp-page="/Genres/Info" asp-route-genre="@item">@item</a>
-    }
-</div>
+</tbody>
+</table></div>
+@if (Model.Genres.Count == 0) { <p class="text-secondary mt-3">Жанр не знайдено.</p> }
 </div>

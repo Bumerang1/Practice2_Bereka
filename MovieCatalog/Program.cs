@@ -1,7 +1,11 @@
+using Microsoft.EntityFrameworkCore;
+using MovieCatalog.Data;
 using System.Diagnostics; // Вимірювання тривалості запитів.
 
 // Створення конфігурації та контейнера служб застосунку.
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<AppDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("Catalog")));
 // Реєстрація Razor Pages.
 builder.Services.AddRazorPages().AddMvcOptions(options =>
 {
@@ -13,6 +17,11 @@ builder.Services.AddRazorPages().AddMvcOptions(options =>
 });
 // Побудова веб-застосунку.
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await DbInitializer.Seed(db);
+}
 
 // Middleware журналювання охоплює наступні етапи обробки.
 app.Use(async (context, next) =>

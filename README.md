@@ -41,3 +41,6 @@ dotnet run --project .\MovieCatalog\MovieCatalog.csproj --launch-profile https
 
 ## День 5
 Валідація DataAnnotations українською, NotInFuture для року та необов'язкової дати прем'єри, унікальність пари назва + рік, клієнтська й серверна перевірка, редагування /Movies/Edit/{id}. Поля форм спільні у _Form.cshtml.
+
+## День 6
+SQL Server Express LocalDB (MSSQLLocalDB), EF Core 9, AppDbContext, дві сутності Genre і Movie, 5 жанрів і 10 фільмів, збереження даних між запусками, унікальний індекс та обмеження видалення. Усі операції каталогу використовують БД. Налаштування нового навчального проєкту: `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\docs\Setup-Day06.ps1`. Скрипт призначено лише для початкового етапу дня 6. Після завершення можна запускати застосунок штатною командою. Міграції зберігаються у репозиторії. На інших ПК після клонування готових міграцій виконати `dotnet tool restore` та `dotnet ef database update --project .\MovieCatalog\MovieCatalog.csproj`.

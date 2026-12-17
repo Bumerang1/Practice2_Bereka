@@ -1,31 +1,27 @@
 using Microsoft.AspNetCore.Mvc;
-using MovieCatalog.Models;
-
+using Microsoft.EntityFrameworkCore;
+using MovieCatalog.Data;
 namespace MovieCatalog.Pages.Movies;
-
-public class EditModel : MovieFormModel
+public class EditModel(AppDbContext db) : MovieFormModel(db)
 {
     public int MovieId { get; private set; }
-    public IActionResult OnGet(int id)
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        var movie = MovieStore.Find(id);
+        var movie = await Db.Movies.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
         if (movie is null) return NotFound();
-        MovieId = id;
-        Input = movie;
+        MovieId = id; Input = movie;
+        await LoadGenres();
         return Page();
     }
-    public IActionResult OnPost(int id)
+    public async Task<IActionResult> OnPostAsync(int id)
     {
         MovieId = id;
-        if (MovieStore.Find(id) is null) return NotFound();
-        if (!ModelState.IsValid) return Page();
-        var result = MovieStore.TryUpdate(id, Input);
-        if (result == StoreResult.NotFound) return NotFound();
-        if (result == StoreResult.Duplicate)
-        {
-            AddDuplicateError();
-            return Page();
-        }
+        var movie = await Db.Movies.FindAsync(id);
+        if (movie is null) return NotFound();
+        if (!await ValidateInput(id)) return Page();
+        CopyTo(movie);
+        try { await Db.SaveChangesAsync(); }
+        catch (DbUpdateException ex) when (IsDuplicate(ex)) { AddDuplicateError(); return Page(); }
         TempData["Message"] = "Зміни збережено.";
         return RedirectToPage("./Index");
     }

@@ -1,10 +1,14 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace MovieCatalog.Models;
 
 public class Movie
 {
+    [BindNever]
     public int Id { get; set; }
+    public DateTime? CreatedAt { get; set; }
 
     [Display(Name = "Назва")]
     [Required(ErrorMessage = "Введіть назву фільму.")]
@@ -12,9 +16,12 @@ public class Movie
     public string Title { get; set; } = "";
 
     [Display(Name = "Жанр")]
-    [Required(ErrorMessage = "Оберіть жанр.")]
-    [RegularExpression("^(Драма|Фантастика|Пригоди|Комедія|Детектив)$", ErrorMessage = "Оберіть жанр із переліку.")]
-    public string GenreName { get; set; } = "";
+    [Range(1, int.MaxValue, ErrorMessage = "Оберіть жанр.")]
+    public int GenreId { get; set; }
+    [BindNever]
+    public Genre? Genre { get; set; }
+    [NotMapped]
+    public string GenreName => Genre?.Name ?? "";
 
     [Display(Name = "Рік випуску")]
     [Required(ErrorMessage = "Введіть рік.")]

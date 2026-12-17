@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using MovieCatalog.Data;
 using System.Globalization;
 using System.Text;
 using Microsoft.AspNetCore.Mvc;
@@ -6,7 +8,7 @@ using MovieCatalog.Models;
 
 namespace MovieCatalog.Pages.Movies;
 
-public class IndexModel : PageModel
+public class IndexModel(AppDbContext db) : PageModel
 {
     public List<Movie> Movies { get; private set; } = new();
     public string ViewMode { get; private set; } = "table";
@@ -14,24 +16,28 @@ public class IndexModel : PageModel
     public string? Search { get; set; }
     public decimal AverageRating => Movies.Count == 0 ? 0 : Movies.Average(m => m.Rating);
 
-    private List<Movie> Filter()
+    private IQueryable<Movie> Filter()
     {
-        var all = MovieStore.GetAll();
-        return string.IsNullOrWhiteSpace(Search) ? all
-            : all.Where(m => m.Title.Contains(Search.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+        IQueryable<Movie> query = db.Movies.AsNoTracking().Include(m => m.Genre);
+        if (!string.IsNullOrWhiteSpace(Search))
+            query = query.Where(m => m.Title.Contains(Search.Trim()));
+        return query.OrderBy(m => m.Title).ThenBy(m => m.Id);
     }
-    public void OnGet(string? view, bool empty = false)
+    public async Task OnGetAsync(string? view, bool empty = false)
     {
         ViewMode = view == "cards" ? "cards" : "table";
-        Movies = empty ? new() : Filter();
+        Movies = empty ? new() : await Filter().ToListAsync();
     }
-    public IActionResult OnPostDelete(int id)
+    public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        if (!MovieStore.Remove(id)) return NotFound();
+        var movie = await db.Movies.FindAsync(id);
+        if (movie is null) return NotFound();
+        db.Movies.Remove(movie);
+        await db.SaveChangesAsync();
         TempData["Message"] = "Фільм видалено.";
         return RedirectToPage();
     }
-    public IActionResult OnGetExport()
+    public async Task<IActionResult> OnGetExportAsync()
     {
         static string Escape(string value)
         {
@@ -40,7 +46,7 @@ public class IndexModel : PageModel
             return "\"" + value.Replace("\"", "\"\"") + "\"";
         }
         var lines = new List<string> { "Назва;Жанр;Рік;Тривалість;Режисер;Рейтинг" };
-        foreach (var m in Filter())
+        foreach (var m in await Filter().ToListAsync())
         {
             lines.Add(string.Join(";", Escape(m.Title), Escape(m.GenreName),
                 m.Year.ToString(), m.Duration.ToString(), Escape(m.Director),
