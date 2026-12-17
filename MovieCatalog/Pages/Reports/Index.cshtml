@@ -1,0 +1,18 @@
+@page
+@model MovieCatalog.Pages.Reports.IndexModel
+@{ ViewData["Title"] = "Статистика"; }
+<h1 class="mb-4">Статистика за жанрами</h1>
+<div class="card p-4">
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead><tr><th>Жанр</th><th class="text-end">Фільмів</th><th class="text-end">Середній рейтинг</th><th class="text-end">Загальна тривалість, хв</th></tr></thead>
+            <tbody>
+            @foreach (var stat in Model.Stats)
+            {
+                <tr><td>@stat.Genre</td><td class="text-end">@stat.Count</td><td class="text-end">@(stat.Count == 0 ? "—" : stat.AverageRating.ToString("N2"))</td><td class="text-end">@stat.TotalDuration</td></tr>
+            }
+            </tbody>
+            <tfoot><tr class="fw-semibold"><td>Усього</td><td class="text-end">@Model.Stats.Sum(s => s.Count)</td><td></td><td class="text-end">@Model.Stats.Sum(s => s.TotalDuration)</td></tr></tfoot>
+        </table>
+    </div>
+</div>

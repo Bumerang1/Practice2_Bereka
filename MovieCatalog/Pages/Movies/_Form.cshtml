@@ -2,7 +2,7 @@
 <div asp-validation-summary="All" class="text-danger validation-summary"></div>
 <div class="row g-3">
     <div class="col-md-6"><label asp-for="Input.Title" class="form-label required"></label><input asp-for="Input.Title" class="form-control" /><span asp-validation-for="Input.Title" class="text-danger"></span></div>
-    <div class="col-md-6"><label asp-for="Input.GenreId" class="form-label required"></label><select asp-for="Input.GenreId" class="form-select"><option value="">Оберіть жанр</option>@foreach(var g in Model.Genres) { <option value="@g.Id">@g.Name</option> }</select><span asp-validation-for="Input.GenreId" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Input.GenreId" class="form-label required"></label><select asp-for="Input.GenreId" asp-items="Model.GenreOptions" class="form-select"><option value="">-- оберіть жанр --</option></select><span asp-validation-for="Input.GenreId" class="text-danger"></span></div>
     <div class="col-md-6"><label asp-for="Input.Year" class="form-label required"></label><input asp-for="Input.Year" class="form-control" /><span asp-validation-for="Input.Year" class="text-danger"></span></div>
     <div class="col-md-6"><label asp-for="Input.Duration" class="form-label required"></label><input asp-for="Input.Duration" class="form-control" /><span asp-validation-for="Input.Duration" class="text-danger"></span></div>
     <div class="col-md-6"><label asp-for="Input.Director" class="form-label required"></label><input asp-for="Input.Director" class="form-control" /><span asp-validation-for="Input.Director" class="text-danger"></span></div>

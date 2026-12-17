@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
@@ -12,6 +13,7 @@ public abstract class MovieFormModel(AppDbContext db) : PageModel
     [BindProperty]
     public Movie Input { get; set; } = new() { Year = DateTime.Today.Year, Duration = 90 };
     public List<Genre> Genres { get; private set; } = new();
+    public SelectList GenreOptions => new(Genres, "Id", "Name", Input.GenreId);
     protected async Task LoadGenres() => Genres = await Db.Genres.AsNoTracking().OrderBy(g => g.Name).ToListAsync();
     protected async Task<bool> ValidateInput(int exceptId = 0)
     {

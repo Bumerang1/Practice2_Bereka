@@ -47,3 +47,6 @@ SQL Server Express LocalDB (MSSQLLocalDB), EF Core 9, AppDbContext, дві су�
 
 ## День 7
 CRUD фільмів і жанрів, сторінки підтвердження видалення, обмеження видалення жанру з фільмами, оптимістична паралельність з RowVersion, TryUpdateModelAsync. Після оновлення виконати `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\docs\Setup-Day07.ps1`.
+
+## День 8
+Пошук за назвою, фільтри за жанром та роком від–до, сортування за назвою й тривалістю, пагінація (5/10/20), SelectList, статистика за жанрами (/Reports). CSV враховує всі фільтри й сортування, а не лише поточну сторінку. Для доповнення БД п'ятьма демонстраційними записами виконайте `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\docs\Setup-Day08.ps1` після міграцій дня 7. Скрипт не змінює наявні записи.
