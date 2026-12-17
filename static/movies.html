@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фільми — Кінокаталог</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav-wrap">
+    <a href="index.html" class="brand">Кіно<span>каталог</span></a>
+    <nav aria-label="Основна навігація"><a href="index.html">Головна</a><a href="movies.html" aria-current="page">Фільми</a><a href="genres.html">Жанри</a><a href="about.html">Про нас</a></nav>
+  </div></header>
+  <main class="container"><section class="page-heading">
+  <div><h1>Фільми</h1><p>7 демонстраційних записів. Назви та відомості вигадані для навчання.</p></div>
+  <a href="#add-movie" class="button primary">+ Додати фільм</a>
+</section>
+<section class="panel" aria-labelledby="list-title">
+  <h2 id="list-title">Список фільмів</h2>
+  <div class="table-scroll" role="region" aria-label="Таблиця фільмів" tabindex="0">
+    <table><thead><tr><th scope="col">Назва</th><th scope="col">Жанр</th><th scope="col" class="number">Рік</th><th scope="col" class="number">Тривалість, хв</th><th scope="col">Режисер</th><th scope="col" class="number">Рейтинг</th></tr></thead>
+    <tbody><tr><th scope="row">Останній сеанс</th><td>Драма</td><td class="number">2021</td><td class="number">108</td><td>Олена Коваль</td><td class="number">8.2</td></tr>
+<tr><th scope="row">Орбіта тиші</th><td>Фантастика</td><td class="number">2024</td><td class="number">126</td><td>Максим Левченко</td><td class="number">8.8</td></tr>
+<tr><th scope="row">Дорога до моря</th><td>Пригоди</td><td class="number">2019</td><td class="number">96</td><td>Ірина Савчук</td><td class="number">7.4</td></tr>
+<tr><th scope="row">Кава о сьомій</th><td>Комедія</td><td class="number">2023</td><td class="number">89</td><td>Андрій Бондар</td><td class="number">7.6</td></tr>
+<tr><th scope="row">Сліди на склі</th><td>Детектив</td><td class="number">2022</td><td class="number">114</td><td>Марія Гнатюк</td><td class="number">8.1</td></tr>
+<tr><th scope="row">Після дощу</th><td>Драма</td><td class="number">2020</td><td class="number">102</td><td>Олена Коваль</td><td class="number">7.9</td></tr>
+<tr><th scope="row">Місто без меж</th><td>Фантастика</td><td class="number">2025</td><td class="number">135</td><td>Максим Левченко</td><td class="number">8.5</td></tr></tbody></table>
+  </div>
+</section>
+<section class="panel" id="add-movie">
+  <h2>Додати фільм</h2>
+  <p class="muted">Навчальна форма надсилає введені дані до httpbin.org для перевірки HTTP. На цьому етапі записи не зберігаються. Не вводьте особисті дані.</p>
+  <form action="https://httpbin.org/post" method="post">
+    <div class="form-grid">
+      <div class="field"><label for="title">Назва *</label><input id="title" name="title" type="text" required minlength="1" maxlength="200" pattern=".*\S.*" title="Введіть назву, яка містить хоча б один символ, відмінний від пробілу." placeholder="Назва фільму"></div>
+      <div class="field"><label for="genre">Жанр *</label><select id="genre" name="genre" required><option value="">Оберіть жанр</option><option value="Драма">Драма</option>
+<option value="Фантастика">Фантастика</option>
+<option value="Пригоди">Пригоди</option>
+<option value="Комедія">Комедія</option>
+<option value="Детектив">Детектив</option></select></div>
+      <div class="field"><label for="year">Рік випуску *</label><input id="year" name="year" type="number" required min="1895" max="2026" step="1" placeholder="2026"></div>
+      <div class="field"><label for="duration">Тривалість, хв *</label><input id="duration" name="duration" type="number" required min="1" max="600" step="1" placeholder="120"></div>
+      <div class="field"><label for="director">Режисер *</label><input id="director" name="director" type="text" required maxlength="100" pattern=".*\S.*" title="Вкажіть ім’я режисера, не лише пробіли." placeholder="Ім’я та прізвище"></div>
+      <div class="field"><label for="rating">Рейтинг (0–10) *</label><input id="rating" name="rating" type="number" required min="0" max="10" step="0.1" value="0"></div>
+    </div>
+    <div class="actions"><button type="submit" class="primary">Надіслати POST</button><button type="submit" class="secondary" formmethod="get" formaction="https://httpbin.org/get">Перевірити GET</button><button type="reset" class="secondary">Очистити</button></div>
+    <p class="hint">* Обов’язкові поля. POST передає дані в тілі запиту, GET — у рядку запиту URL.</p>
+  </form>
+</section></main>
+  <footer class="site-footer"><div class="container">Кінокаталог · Практикум 2 · Варіант 4</div></footer>
+</body>
+</html>
