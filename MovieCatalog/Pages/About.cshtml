@@ -1,0 +1,15 @@
+@page
+@model MovieCatalog.Pages.AboutModel
+@{
+    ViewData["Title"] = "Про нас";
+}
+<h1 class="mb-4">Про нас</h1>
+<div class="card p-4">
+    <p>Кінокаталог — навчальний веб-ресурс для перегляду фільмів та їх жанрів, створений з використанням ASP.NET Core Razor Pages.</p>
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Автор</dt><dd class="col-sm-8">Берека Андрій Вікторович</dd>
+        <dt class="col-sm-4">Група</dt><dd class="col-sm-8">731</dd>
+        <dt class="col-sm-4">Варіант</dt><dd class="col-sm-8">4 — Каталог фільмів</dd>
+        <dt class="col-sm-4">Дата і час сервера</dt><dd class="col-sm-8">@Model.ServerTime.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+    </dl>
+</div>

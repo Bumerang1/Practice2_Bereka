@@ -1,0 +1,16 @@
+@page
+@model MovieCatalog.Pages.Movies.IndexModel
+@{
+    ViewData["Title"] = "Фільми";
+}
+<h1 class="mb-4">Фільми</h1>
+<div class="card p-4">
+    <p>Список фільмів буде сформовано з моделей на наступному етапі.</p>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead><tr><th>Назва</th><th>Жанр</th><th>Рік</th></tr></thead>
+            <tbody><tr><td>Останній сеанс</td><td>Драма</td><td>2021</td></tr><tr><td>Орбіта тиші</td><td>Фантастика</td><td>2024</td></tr><tr><td>Дорога до моря</td><td>Пригоди</td><td>2019</td></tr></tbody>
+        </table>
+    </div>
+    <a class="mt-3" asp-page="/Movies/Year" asp-route-year="2024">Приклад маршруту за роком →</a>
+</div>

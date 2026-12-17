@@ -1,0 +1,17 @@
+@page
+@model MovieCatalog.Pages.IndexModel
+@{
+    ViewData["Title"] = "Головна";
+}
+<section class="hero mb-5">
+    <p class="text-gold text-uppercase fw-bold">Каталог фільмів</p>
+    <h1>Наступна історія починається тут.</h1>
+    <p class="lead">Переглядайте фільми, знаходьте жанри та знайомтеся з каталогом.</p>
+    <a asp-page="/Movies/Index" class="btn btn-gold btn-lg">Переглянути фільми →</a>
+</section>
+<h2 class="h4 mb-3">Розділи каталогу</h2>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card h-100 p-4"><h3 class="h5">Фільми</h3><p>Список фільмів каталогу.</p><a asp-page="/Movies/Index">До каталогу →</a></div></div>
+    <div class="col-md-4"><div class="card h-100 p-4"><h3 class="h5">Жанри</h3><p>Інформація про жанри.</p><a asp-page="/Genres/Info" asp-route-genre="Фантастика">Переглянути →</a></div></div>
+    <div class="col-md-4"><div class="card h-100 p-4"><h3 class="h5">Про нас</h3><p>Навчальний проєкт.</p><a asp-page="/About">Дізнатися більше →</a></div></div>
+</div>

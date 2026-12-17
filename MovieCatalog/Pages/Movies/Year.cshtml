@@ -1,0 +1,8 @@
+@page "{year:int:range(2000,2030)}"
+@model MovieCatalog.Pages.Movies.YearModel
+@{
+    ViewData["Title"] = "Фільми за роком";
+}
+<h1>Фільми за @Model.Year рік</h1>
+<p>Маршрут приймає ціле число від 2000 до 2030.</p>
+<a asp-page="/Movies/Index">Повернутися до фільмів</a>
