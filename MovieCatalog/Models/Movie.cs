@@ -42,7 +42,7 @@ public class Movie
     [StringLength(150, ErrorMessage = "Ім'я режисера має містити до 150 символів.")]
     public string Director { get; set; } = "";
 
-    [Display(Name = "Рейтинг (0–10)")]
+    [Display(Name = "Рейтинг каталогу (0–10)")]
     [Required(ErrorMessage = "Введіть рейтинг.")]
     [Range(0, 10, ErrorMessage = "Рейтинг має бути від 0 до 10.")]
     public decimal Rating { get; set; }

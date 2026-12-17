@@ -1,4 +1,4 @@
-@page "{id:int}"
+﻿@page "{id:int}"
 @model MovieCatalog.Pages.Movies.DetailsModel
 @{
     ViewData["Title"] = Model.Movie.Title;
@@ -10,22 +10,46 @@
     <dl class="row">
         <dt class="col-sm-4">Режисер</dt><dd class="col-sm-8">@Model.Movie.Director</dd>
         <dt class="col-sm-4">Тривалість</dt><dd class="col-sm-8">@Model.Movie.Duration хв</dd>
-        <dt class="col-sm-4">Рейтинг</dt><dd class="col-sm-8">@Model.Movie.Rating.ToString("N2")</dd>
+        <dt class="col-sm-4">Рейтинг каталогу</dt><dd class="col-sm-8">@Model.Movie.Rating.ToString("N2")</dd>
         @if (Model.Movie.PremiereDate.HasValue)
         {
             <dt class="col-sm-4">Дата прем'єри</dt><dd class="col-sm-8">@Model.Movie.PremiereDate.Value.ToString("dd.MM.yyyy")</dd>
         }
     </dl>
-    <a asp-page="./Edit" asp-route-id="@Model.Movie.Id" class="btn btn-outline-secondary align-self-start">Редагувати</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="./Edit" asp-route-id="@Model.Movie.Id" class="btn btn-outline-secondary align-self-start">Редагувати</a>
+    }
     <hr />
-    <form method="post" asp-page-handler="Rate" asp-route-id="@Model.Movie.Id">
-        <label for="rating" class="form-label">Змінити рейтинг</label>
-        <div class="d-flex gap-2 mb-2">
-            <select id="rating" name="rating" class="form-select" style="max-width: 120px">
-                @for(int i=1;i<=10;i++) { <option value="@i">@i</option> }
-            </select>
-            <button type="submit" class="btn btn-gold">Оцінити</button>
-        </div>
-        <div asp-validation-summary="All" class="text-danger"></div>
-    </form>
+    <h2 class="h5">Оцінки користувачів</h2>
+    @if (Model.Ratings.Count > 0)
+    {
+        <p>Середня оцінка: <strong>@(Model.Ratings.Average?.ToString("N2"))</strong> · Голосів: @Model.Ratings.Count</p>
+    }
+    else
+    {
+        <p class="text-secondary">Поки немає оцінок користувачів.</p>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("User"))
+    {
+        if (Model.Ratings.Own.HasValue)
+        {
+            <p>Ваша оцінка: <strong>@Model.Ratings.Own</strong></p>
+        }
+        <form method="post" asp-page-handler="Rate" asp-route-id="@Model.Movie.Id">
+            <label asp-for="Rating" class="form-label">Ваша оцінка (1–10)</label>
+            <div class="d-flex gap-2 mb-2">
+                <input asp-for="Rating" type="number" min="1" max="10" step="1" class="form-control" style="max-width: 120px" />
+                <button type="submit" class="btn btn-gold">@(Model.Ratings.Own.HasValue ? "Оновити оцінку" : "Оцінити")</button>
+            </div>
+            <span asp-validation-for="Rating" class="text-danger"></span>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        </form>
+    }
+    else
+    {
+        <a asp-page="/Account/Login" asp-route-returnUrl="@ViewContext.HttpContext.Request.Path" class="btn btn-gold align-self-start">Увійти, щоб оцінити</a>
+    }
 </div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+

@@ -1,0 +1,12 @@
+﻿@page
+@{
+    ViewData["Title"] = "Помилка";
+    var code = ViewContext.HttpContext.Response.StatusCode;
+}
+<div class="card p-4">
+    <h1 class="h2">Помилка @code</h1>
+    @if (code == 404) { <p>Сторінку або запис не знайдено.</p> }
+    else { <p>Не вдалося виконати запит. Перевірте дані та спробуйте ще раз.</p> }
+    <a asp-page="/Index" class="btn btn-dark align-self-start">На головну</a>
+</div>
+

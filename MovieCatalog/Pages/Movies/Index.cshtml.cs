@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using MovieCatalog.Data;
+using MovieCatalog.Services;
 using System.Globalization;
 using System.Text;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +8,7 @@ using MovieCatalog.Models;
 
 namespace MovieCatalog.Pages.Movies;
 
-public class IndexModel(AppDbContext db, ILogger<IndexModel> logger) : PageModel
+public class IndexModel(ICatalogService catalog) : PageModel
 {
     public PaginatedList<Movie> Movies { get; private set; } = default!;
     public string ViewMode { get; private set; } = "table";
@@ -30,28 +29,13 @@ public class IndexModel(AppDbContext db, ILogger<IndexModel> logger) : PageModel
         if (PageSize is not (5 or 10 or 20)) PageSize = 5;
         if (SortOrder is not ("title" or "title_desc" or "duration" or "duration_desc")) SortOrder = "title";
     }
-    private IQueryable<Movie> Filter()
-    {
-        IQueryable<Movie> query = db.Movies.AsNoTracking().Include(m => m.Genre);
-        if (!string.IsNullOrWhiteSpace(Search))
-            query = query.Where(m => m.Title.Contains(Search.Trim()));
-        if (GenreId.HasValue) query = query.Where(m => m.GenreId == GenreId.Value);
-        if (FromYear.HasValue) query = query.Where(m => m.Year >= FromYear.Value);
-        if (ToYear.HasValue) query = query.Where(m => m.Year <= ToYear.Value);
-        return query;
-    }
-    private IOrderedQueryable<Movie> Order(IQueryable<Movie> query) => SortOrder switch
-    {
-        "title_desc" => query.OrderByDescending(m => m.Title).ThenBy(m => m.Id),
-        "duration" => query.OrderBy(m => m.Duration).ThenBy(m => m.Id),
-        "duration_desc" => query.OrderByDescending(m => m.Duration).ThenBy(m => m.Id),
-        _ => query.OrderBy(m => m.Title).ThenBy(m => m.Id)
-    };
+    private CatalogFilter Filter(bool empty = false) =>
+        new(Search, GenreId, FromYear, ToYear, SortOrder ?? "title", empty);
     public Dictionary<string, string> Routes(string? sort = null, int? page = null, string? view = null)
     {
         var values = new Dictionary<string, string>
         {
-            ["sortOrder"] = sort ?? SortOrder,
+            ["sortOrder"] = sort ?? SortOrder ?? "title",
             ["pageIndex"] = (page ?? PageIndex).ToString(CultureInfo.InvariantCulture),
             ["pageSize"] = PageSize.ToString(CultureInfo.InvariantCulture),
             ["view"] = view ?? ViewMode
@@ -66,26 +50,25 @@ public class IndexModel(AppDbContext db, ILogger<IndexModel> logger) : PageModel
     {
         ViewMode = view == "cards" ? "cards" : "table";
         Normalize();
-        GenreOptions = new SelectList(await db.Genres.AsNoTracking().OrderBy(g => g.Name).ToListAsync(), "Id", "Name", GenreId);
-        var query = Filter();
-        if (empty || !ModelState.IsValid) query = query.Where(m => false);
+        GenreOptions = new SelectList(await catalog.GetGenresAsync(), "Id", "Name", GenreId);
         if (FromYear.HasValue && ToYear.HasValue && FromYear > ToYear)
             ModelState.AddModelError("", "Початковий рік не може бути більшим за кінцевий.");
-        AverageRating = await query.AverageAsync(m => (decimal?)m.Rating) ?? 0;
-        Movies = await PaginatedList<Movie>.CreateAsync(Order(query), PageIndex, PageSize, logger);
+        var result = await catalog.SearchAsync(Filter(empty || !ModelState.IsValid), PageIndex, PageSize);
+        AverageRating = result.AverageRating;
+        Movies = result.Movies;
         PageIndex = Movies.PageIndex;
     }
     public async Task<IActionResult> OnGetExportAsync()
     {
         Normalize();
-        if (!ModelState.IsValid) return BadRequest();
+        if (!ModelState.IsValid || (FromYear.HasValue && ToYear.HasValue && FromYear > ToYear)) return BadRequest();
         static string Escape(string value)
         {
             if (value.Length > 0 && "=+-@".Contains(value.TrimStart().FirstOrDefault())) value = "'" + value;
             return "\"" + value.Replace("\"", "\"\"") + "\"";
         }
         var lines = new List<string> { "Назва;Жанр;Рік;Тривалість;Режисер;Рейтинг" };
-        foreach (var m in await Order(Filter()).ToListAsync())
+        foreach (var m in await catalog.ExportAsync(Filter()))
             lines.Add(string.Join(";", Escape(m.Title), Escape(m.GenreName),
                 m.Year.ToString(), m.Duration.ToString(), Escape(m.Director),
                 m.Rating.ToString("F2", CultureInfo.GetCultureInfo("uk-UA"))));

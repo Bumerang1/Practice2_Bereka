@@ -19,6 +19,8 @@ public class ErrorModel : PageModel
         _logger = logger;
     }
 
+    public void OnPost() => OnGet();
+
     public void OnGet()
     {
         RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;

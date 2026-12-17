@@ -2,7 +2,7 @@
     var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
     string Active(string path) => currentPage == path || (path != "/Index" && currentPage.StartsWith(path.Replace("/Index", "") + "/")) || (path == "/Genres/Info" && currentPage.StartsWith("/Genres/")) ? "active" : "";
 }
-<nav class="navbar navbar-expand-md navbar-dark container">
+<nav class="navbar navbar-expand-xl navbar-dark container">
     <a class="navbar-brand fw-bold" asp-page="/Index">Кіно<span>каталог</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="navigation">
@@ -13,6 +13,16 @@
             <li class="nav-item"><a class="nav-link @Active("/Reports/Index")" asp-page="/Reports/Index">Статистика</a></li>
             <li class="nav-item"><a class="nav-link @Active("/About")" asp-page="/About">Про нас</a></li>
             <li class="nav-item"><a class="nav-link @Active("/Contacts")" asp-page="/Contacts">Контакти</a></li>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <li class="nav-item"><span class="nav-link text-light">@(User.IsInRole("Admin") ? "Admin" : "User")</span></li>
+                <li class="nav-item"><form method="post" asp-page="/Account/Logout"><button type="submit" class="btn btn-outline-light btn-sm mt-1">Вийти</button></form></li>
+            }
+            else
+            {
+                <li class="nav-item"><a class="nav-link" asp-page="/Account/Login">Увійти</a></li>
+                <li class="nav-item"><a class="nav-link" asp-page="/Account/Register">Реєстрація</a></li>
+            }
         </ul>
     </div>
 </nav>

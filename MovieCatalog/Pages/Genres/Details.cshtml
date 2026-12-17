@@ -12,5 +12,5 @@
     <li><a asp-page="/Movies/Details" asp-route-id="@movie.Id">@movie.Title</a> (@movie.Year)</li>
 }
 </ul>
-<a asp-page="./Edit" asp-route-id="@Model.Genre.Id" class="btn btn-outline-secondary align-self-start">Редагувати</a>
+@if (User.IsInRole("Admin")) { <a asp-page="./Edit" asp-route-id="@Model.Genre.Id" class="btn btn-outline-secondary align-self-start">Редагувати</a> }
 </div>

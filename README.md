@@ -50,3 +50,33 @@ CRUD фільмів і жанрів, сторінки підтвердження
 
 ## День 8
 Пошук за назвою, фільтри за жанром та роком від–до, сортування за назвою й тривалістю, пагінація (5/10/20), SelectList, статистика за жанрами (/Reports). CSV враховує всі фільтри й сортування, а не лише поточну сторінку. Для доповнення БД п'ятьма демонстраційними записами виконайте `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\docs\Setup-Day08.ps1` після міграцій дня 7. Скрипт не змінює наявні записи.
+
+## Поточна версія — завершення індивідуального проєкту
+ASP.NET Core Razor Pages, .NET 9, Bootstrap 5, EF Core 9, SQL Server Express LocalDB, ASP.NET Core Identity.
+
+**Структура:** `Models` — сутності; `Data` — DbContext та ініціалізація; `Migrations` — міграції; `Services` — інтерфейс і реалізація сервісу каталогу (DI); `Pages` — Razor Pages, включно з Account; `wwwroot` — статичні ресурси.
+
+### Ролі
+| Можливість | Гість | User | Admin |
+|---|---|---|---|
+| Перегляд, пошук, статистика, CSV | Так | Так | Так |
+| Оцінювання фільмів (1–10) | Ні | Так | Так |
+| CRUD фільмів і жанрів | Ні | Ні | Так |
+
+Реєстрація завжди надає роль User. Оцінка зберігається окремо для кожної пари «фільм — користувач»; повторна оцінка оновлює наявний запис, значення поза 1–10 відхиляються. На сторінці деталей показано власну оцінку, середню оцінку користувачів і кількість голосів. Початковий рейтинг каталогу збережено окремо.
+
+### Запуск на Windows
+Потрібні .NET 9 SDK, SQL Server Express LocalDB, Git. З кореня репозиторію:
+```powershell
+dotnet tool restore
+dotnet restore .\MovieCatalog\MovieCatalog.csproj
+dotnet ef database update --project .\MovieCatalog\MovieCatalog.csproj
+dotnet user-secrets set "Admin:Email" "admin@moviecatalog.local" --project .\MovieCatalog\MovieCatalog.csproj
+# Для Admin:Password задайте власний пароль; не записуйте його в репозиторій.
+# Пароль можна налаштувати через Visual Studio > Manage User Secrets.
+dotnet run --project .\MovieCatalog\MovieCatalog.csproj
+```
+HTTP: http://localhost:5050. Під час першого запуску з налаштованими Admin:Email та Admin:Password створюється адміністратор; пароль має відповідати політиці Identity. Облікові записи зберігаються в БД, пароль не потрапляє у Git. Для розгортання поза localhost потрібні HTTPS, належне керування секретами та захист облікових записів.
+
+### Перевірка і публікація
+План тестування та фактичні результати: `docs/day09-tests.md`. Номер заняття у Moodle — 9, а в тексті інструкції — 11.
