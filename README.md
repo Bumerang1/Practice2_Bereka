@@ -35,3 +35,6 @@ dotnet run --project .\MovieCatalog\MovieCatalog.csproj --launch-profile https
 
 ## День 3
 Модель Movie (7 навчальних записів), таблиця та адаптивна сітка карток, часткові представлення, підсвічування меню, значок «Топ» для оцінок від 8, підсумок LINQ. URL: /Movies?view=table, /Movies?view=cards, /Movies?empty=true.
+
+## День 4
+Сховище MovieStore в оперативній пам'яті. Деталі (/Movies/Details/1), додавання (/Movies/Create), видалення, пошук за назвою, оцінювання та експорт CSV. POST-запити захищено токеном antiforgery; після збереження виконується перенаправлення. Зміни скидаються після перезапуску.

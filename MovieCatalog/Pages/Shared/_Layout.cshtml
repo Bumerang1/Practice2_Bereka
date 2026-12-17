@@ -13,6 +13,10 @@
     </header>
     <main class="container py-5 flex-grow-1">
         @await RenderSectionAsync("Header", required: false)
+        @if (TempData["Message"] is string message)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="status">@message<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button></div>
+        }
         @RenderBody()
     </main>
     <footer class="site-header py-4"><div class="container small">Кінокаталог · Практикум 2 · Варіант 4 · @DateTime.Now.Year</div></footer>

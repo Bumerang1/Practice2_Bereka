@@ -9,12 +9,22 @@
             <h1 class="mb-1">Фільми <span class="badge rounded-pill bg-secondary fs-6">@Model.Movies.Count</span></h1>
             <p class="text-secondary mb-0">Навчальний каталог фільмів.</p>
         </div>
-        <div class="btn-group" role="group" aria-label="Подання каталогу">
-            <a asp-page="/Movies/Index" asp-route-view="table" class="btn @(Model.ViewMode == "table" ? "btn-dark" : "btn-outline-secondary")">Таблиця</a>
-            <a asp-page="/Movies/Index" asp-route-view="cards" class="btn @(Model.ViewMode == "cards" ? "btn-dark" : "btn-outline-secondary")">Картки</a>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <a asp-page="/Movies/Create" class="btn btn-gold">+ Додати фільм</a>
+            <a asp-page="./Index" asp-page-handler="Export" asp-route-search="@Model.Search" class="btn btn-outline-secondary">CSV</a>
+            <div class="btn-group" role="group" aria-label="Подання каталогу">
+            <a asp-page="/Movies/Index" asp-route-view="table" asp-route-search="@Model.Search" class="btn @(Model.ViewMode == "table" ? "btn-dark" : "btn-outline-secondary")">Таблиця</a>
+            <a asp-page="/Movies/Index" asp-route-view="cards" asp-route-search="@Model.Search" class="btn @(Model.ViewMode == "cards" ? "btn-dark" : "btn-outline-secondary")">Картки</a>
+            </div>
         </div>
     </div>
 }
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+    <input type="hidden" name="view" value="@Model.ViewMode" />
+    <input asp-for="Search" class="form-control" style="max-width: 360px" placeholder="Пошук за назвою" aria-label="Пошук за назвою" />
+    <button class="btn btn-dark" type="submit">Знайти</button>
+    <a asp-page="/Movies/Index" asp-route-view="@Model.ViewMode" class="btn btn-outline-secondary">Скинути</a>
+</form>
 @if (Model.Movies.Count == 0)
 {
     <p class="alert alert-info">Записів немає</p>
@@ -33,7 +43,7 @@ else
     <div class="card p-3 p-md-4">
         <div class="table-responsive">
             <table class="table table-striped align-middle mb-0">
-                <thead><tr><th>Назва</th><th>Жанр</th><th class="text-end">Рік</th><th class="text-end">Тривалість, хв</th><th>Режисер</th><th class="text-end">Рейтинг</th></tr></thead>
+                <thead><tr><th>Назва</th><th>Жанр</th><th class="text-end">Рік</th><th class="text-end">Тривалість, хв</th><th>Режисер</th><th class="text-end">Рейтинг</th><th>Дії</th></tr></thead>
                 <tbody>
                 @foreach (var movie in Model.Movies)
                 {
@@ -44,6 +54,14 @@ else
                         <td class="text-end">@movie.Duration</td>
                         <td>@movie.Director</td>
                         <td class="text-end">@movie.Rating.ToString("N2")</td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a asp-page="/Movies/Details" asp-route-id="@movie.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@movie.Id" onsubmit="return confirm('Видалити цей фільм?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 }
                 </tbody>

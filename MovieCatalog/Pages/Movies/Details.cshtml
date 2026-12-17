@@ -1,0 +1,26 @@
+@page "{id:int}"
+@model MovieCatalog.Pages.Movies.DetailsModel
+@{
+    ViewData["Title"] = Model.Movie.Title;
+}
+<a asp-page="./Index" class="d-inline-block mb-3">← До каталогу</a>
+<div class="card p-4">
+    <span class="text-secondary">@Model.Movie.GenreName · @Model.Movie.Year</span>
+    <h1 class="my-3">@Model.Movie.Title</h1>
+    <dl class="row">
+        <dt class="col-sm-4">Режисер</dt><dd class="col-sm-8">@Model.Movie.Director</dd>
+        <dt class="col-sm-4">Тривалість</dt><dd class="col-sm-8">@Model.Movie.Duration хв</dd>
+        <dt class="col-sm-4">Рейтинг</dt><dd class="col-sm-8">@Model.Movie.Rating.ToString("N2")</dd>
+    </dl>
+    <hr />
+    <form method="post" asp-page-handler="Rate" asp-route-id="@Model.Movie.Id">
+        <label for="rating" class="form-label">Змінити рейтинг</label>
+        <div class="d-flex gap-2 mb-2">
+            <select id="rating" name="rating" class="form-select" style="max-width: 120px">
+                @for(int i=1;i<=10;i++) { <option value="@i">@i</option> }
+            </select>
+            <button type="submit" class="btn btn-gold">Оцінити</button>
+        </div>
+        <div asp-validation-summary="All" class="text-danger"></div>
+    </form>
+</div>
