@@ -32,3 +32,6 @@ dotnet run --project .\MovieCatalog\MovieCatalog.csproj --launch-profile https
 Заплановано: деталі, додавання, редагування, видалення фільмів, пошук, жанри та рейтинг.
 
 Матеріали до звіту: `docs/day01.md`, `docs/day02.md`.
+
+## День 3
+Модель Movie (7 навчальних записів), таблиця та адаптивна сітка карток, часткові представлення, підсвічування меню, значок «Топ» для оцінок від 8, підсумок LINQ. URL: /Movies?view=table, /Movies?view=cards, /Movies?empty=true.

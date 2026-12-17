@@ -3,14 +3,61 @@
 @{
     ViewData["Title"] = "Фільми";
 }
-<h1 class="mb-4">Фільми</h1>
-<div class="card p-4">
-    <p>Список фільмів буде сформовано з моделей на наступному етапі.</p>
-    <div class="table-responsive">
-        <table class="table table-striped mb-0">
-            <thead><tr><th>Назва</th><th>Жанр</th><th>Рік</th></tr></thead>
-            <tbody><tr><td>Останній сеанс</td><td>Драма</td><td>2021</td></tr><tr><td>Орбіта тиші</td><td>Фантастика</td><td>2024</td></tr><tr><td>Дорога до моря</td><td>Пригоди</td><td>2019</td></tr></tbody>
-        </table>
+@section Header {
+    <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
+        <div>
+            <h1 class="mb-1">Фільми <span class="badge rounded-pill bg-secondary fs-6">@Model.Movies.Count</span></h1>
+            <p class="text-secondary mb-0">Навчальний каталог фільмів.</p>
+        </div>
+        <div class="btn-group" role="group" aria-label="Подання каталогу">
+            <a asp-page="/Movies/Index" asp-route-view="table" class="btn @(Model.ViewMode == "table" ? "btn-dark" : "btn-outline-secondary")">Таблиця</a>
+            <a asp-page="/Movies/Index" asp-route-view="cards" class="btn @(Model.ViewMode == "cards" ? "btn-dark" : "btn-outline-secondary")">Картки</a>
+        </div>
     </div>
-    <a class="mt-3" asp-page="/Movies/Year" asp-route-year="2024">Приклад маршруту за роком →</a>
+}
+@if (Model.Movies.Count == 0)
+{
+    <p class="alert alert-info">Записів немає</p>
+}
+else if (Model.ViewMode == "cards")
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var movie in Model.Movies)
+        {
+            <div class="col"><partial name="_MovieCard" model="movie" /></div>
+        }
+    </div>
+}
+else
+{
+    <div class="card p-3 p-md-4">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead><tr><th>Назва</th><th>Жанр</th><th class="text-end">Рік</th><th class="text-end">Тривалість, хв</th><th>Режисер</th><th class="text-end">Рейтинг</th></tr></thead>
+                <tbody>
+                @foreach (var movie in Model.Movies)
+                {
+                    <tr class="@(movie.Rating >= 8 ? "top-movie" : "")">
+                        <td class="fw-semibold">@movie.Title @if (movie.Rating >= 8) { <span class="badge text-bg-warning">Топ</span> }</td>
+                        <td>@movie.GenreName</td>
+                        <td class="text-end">@movie.Year</td>
+                        <td class="text-end">@movie.Duration</td>
+                        <td>@movie.Director</td>
+                        <td class="text-end">@movie.Rating.ToString("N2")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+<div class="card p-3 mt-3">
+    <div class="d-flex flex-wrap gap-4">
+        <span>Усього: <strong>@Model.Movies.Count</strong></span>
+        @if (Model.Movies.Count > 0)
+        {
+            <span>Середній рейтинг: <strong>@Model.AverageRating.ToString("N2")</strong></span>
+        }
+    </div>
 </div>
+<a class="d-inline-block mt-3" asp-page="/Movies/Year" asp-route-year="2024">Фільми за роком →</a>

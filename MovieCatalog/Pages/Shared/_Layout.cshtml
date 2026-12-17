@@ -9,24 +9,13 @@
 </head>
 <body>
     <header class="site-header">
-        <nav class="navbar navbar-expand-md navbar-dark container">
-            <a class="navbar-brand fw-bold" asp-page="/Index">Кіно<span>каталог</span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><span class="navbar-toggler-icon"></span></button>
-            <div class="collapse navbar-collapse" id="navigation">
-                <ul class="navbar-nav ms-auto gap-md-2">
-                    <li class="nav-item"><a class="nav-link" asp-page="/Index">Головна</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-page="/Movies/Index">Фільми</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-page="/Genres/Info">Жанри</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-page="/About">Про нас</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-page="/Contacts">Контакти</a></li>
-                </ul>
-            </div>
-        </nav>
+        <partial name="_Menu" />
     </header>
     <main class="container py-5 flex-grow-1">
+        @await RenderSectionAsync("Header", required: false)
         @RenderBody()
     </main>
-    <footer class="site-header py-4"><div class="container small">Кінокаталог · Практикум 2 · Варіант 4</div></footer>
+    <footer class="site-header py-4"><div class="container small">Кінокаталог · Практикум 2 · Варіант 4 · @DateTime.Now.Year</div></footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)

@@ -1,0 +1,15 @@
+namespace MovieCatalog.Models;
+
+public static class DemoMovies
+{
+    public static List<Movie> Create() => new()
+    {
+        new() { Id = 1, Title = "Останній сеанс", GenreName = "Драма", Year = 2021, Duration = 108, Director = "Олена Коваль", Rating = 8.2m },
+        new() { Id = 2, Title = "Орбіта тиші", GenreName = "Фантастика", Year = 2024, Duration = 126, Director = "Максим Левченко", Rating = 8.8m },
+        new() { Id = 3, Title = "Дорога до моря", GenreName = "Пригоди", Year = 2019, Duration = 96, Director = "Ірина Савчук", Rating = 7.4m },
+        new() { Id = 4, Title = "Кава о сьомій", GenreName = "Комедія", Year = 2023, Duration = 89, Director = "Андрій Бондар", Rating = 7.6m },
+        new() { Id = 5, Title = "Сліди на склі", GenreName = "Детектив", Year = 2022, Duration = 114, Director = "Марія Гнатюк", Rating = 8.1m },
+        new() { Id = 6, Title = "Після дощу", GenreName = "Драма", Year = 2020, Duration = 102, Director = "Олена Коваль", Rating = 7.9m },
+        new() { Id = 7, Title = "Місто без меж", GenreName = "Фантастика", Year = 2025, Duration = 135, Director = "Максим Левченко", Rating = 8.5m }
+    };
+}

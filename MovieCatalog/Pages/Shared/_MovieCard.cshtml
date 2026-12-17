@@ -1,0 +1,16 @@
+@model Movie
+<article class="card movie-card h-100 p-4">
+    <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+        <span class="text-secondary small">@Model.GenreName · @Model.Year</span>
+        @if (Model.Rating >= 8)
+        {
+            <span class="badge text-bg-warning">Топ</span>
+        }
+    </div>
+    <h2 class="h4">@Model.Title</h2>
+    <p class="text-secondary mb-3">Режисер: @Model.Director</p>
+    <div class="border-top pt-3 mt-auto d-flex justify-content-between">
+        <span>@Model.Duration хв</span>
+        <strong>★ @Model.Rating.ToString("N2")</strong>
+    </div>
+</article>
