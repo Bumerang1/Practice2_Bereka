@@ -38,3 +38,6 @@ dotnet run --project .\MovieCatalog\MovieCatalog.csproj --launch-profile https
 
 ## День 4
 Сховище MovieStore в оперативній пам'яті. Деталі (/Movies/Details/1), додавання (/Movies/Create), видалення, пошук за назвою, оцінювання та експорт CSV. POST-запити захищено токеном antiforgery; після збереження виконується перенаправлення. Зміни скидаються після перезапуску.
+
+## День 5
+Валідація DataAnnotations українською, NotInFuture для року та необов'язкової дати прем'єри, унікальність пари назва + рік, клієнтська й серверна перевірка, редагування /Movies/Edit/{id}. Поля форм спільні у _Form.cshtml.

@@ -14,4 +14,5 @@
         <strong>★ @Model.Rating.ToString("N2")</strong>
     </div>
     <a asp-page="/Movies/Details" asp-route-id="@Model.Id" class="btn btn-outline-primary mt-3">Деталі</a>
+    <a asp-page="/Movies/Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary mt-2">Редагувати</a>
 </article>

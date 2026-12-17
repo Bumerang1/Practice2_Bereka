@@ -3,7 +3,14 @@ using System.Diagnostics; // Вимірювання тривалості зап�
 // Створення конфігурації та контейнера служб застосунку.
 var builder = WebApplication.CreateBuilder(args);
 // Реєстрація Razor Pages.
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages().AddMvcOptions(options =>
+{
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetValueMustBeANumberAccessor(field => $"Поле «{field}» має містити число.");
+    messages.SetAttemptedValueIsInvalidAccessor((value, field) => $"Некоректне значення для поля «{field}».");
+    messages.SetValueMustNotBeNullAccessor(value => "Заповніть обов'язкове поле.");
+    messages.SetMissingBindRequiredValueAccessor(field => $"Заповніть поле «{field}».");
+});
 // Побудова веб-застосунку.
 var app = builder.Build();
 

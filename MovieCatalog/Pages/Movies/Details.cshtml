@@ -11,7 +11,12 @@
         <dt class="col-sm-4">Режисер</dt><dd class="col-sm-8">@Model.Movie.Director</dd>
         <dt class="col-sm-4">Тривалість</dt><dd class="col-sm-8">@Model.Movie.Duration хв</dd>
         <dt class="col-sm-4">Рейтинг</dt><dd class="col-sm-8">@Model.Movie.Rating.ToString("N2")</dd>
+        @if (Model.Movie.PremiereDate.HasValue)
+        {
+            <dt class="col-sm-4">Дата прем'єри</dt><dd class="col-sm-8">@Model.Movie.PremiereDate.Value.ToString("dd.MM.yyyy")</dd>
+        }
     </dl>
+    <a asp-page="./Edit" asp-route-id="@Model.Movie.Id" class="btn btn-outline-secondary align-self-start">Редагувати</a>
     <hr />
     <form method="post" asp-page-handler="Rate" asp-route-id="@Model.Movie.Id">
         <label for="rating" class="form-label">Змінити рейтинг</label>

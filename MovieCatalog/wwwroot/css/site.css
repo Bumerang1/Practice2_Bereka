@@ -20,3 +20,8 @@ a { color: #23517b; }
     .btn-group { max-width: 100%; }
     .navbar .nav-link { padding-left: .75rem; }
 }
+.required::after { content: " *"; color: #b02a37; }
+.input-validation-error { border-color: #dc3545 !important; }
+.field-validation-error { color: #b02a37; font-size: .875rem; }
+.validation-summary-valid { display: none; }
+.validation-summary-errors { background: #fff2f3; border: 1px solid #f4bec3; border-radius: .5rem; padding: .8rem; margin-bottom: 1rem; }
