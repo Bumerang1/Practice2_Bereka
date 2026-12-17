@@ -28,15 +28,6 @@ public class IndexModel(AppDbContext db) : PageModel
         ViewMode = view == "cards" ? "cards" : "table";
         Movies = empty ? new() : await Filter().ToListAsync();
     }
-    public async Task<IActionResult> OnPostDeleteAsync(int id)
-    {
-        var movie = await db.Movies.FindAsync(id);
-        if (movie is null) return NotFound();
-        db.Movies.Remove(movie);
-        await db.SaveChangesAsync();
-        TempData["Message"] = "Фільм видалено.";
-        return RedirectToPage();
-    }
     public async Task<IActionResult> OnGetExportAsync()
     {
         static string Escape(string value)

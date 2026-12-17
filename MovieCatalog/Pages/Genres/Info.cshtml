@@ -1,7 +1,7 @@
 @page "{genre?}"
 @model MovieCatalog.Pages.Genres.InfoModel
 @{ ViewData["Title"] = "Жанри"; }
-<h1 class="mb-4">Жанри</h1>
+<div class="d-flex justify-content-between align-items-center mb-4"><h1 class="mb-0">Жанри</h1><a asp-page="./Create" class="btn btn-gold">+ Додати жанр</a></div>
 @if (!string.IsNullOrWhiteSpace(Model.Genre))
 {
     <a asp-page="/Genres/Info" asp-route-genre="" class="d-inline-block mb-3">← Усі жанри</a>
@@ -9,11 +9,11 @@
 <div class="card p-4">
 <div class="table-responsive">
 <table class="table table-striped align-middle mb-0">
-<thead><tr><th>Назва</th><th>Опис</th><th>Фільмів</th></tr></thead>
+<thead><tr><th>Назва</th><th>Опис</th><th>Фільмів</th><th>Дії</th></tr></thead>
 <tbody>
 @foreach (var g in Model.Genres)
 {
-    <tr><td><a asp-page="/Genres/Info" asp-route-genre="@g.Name">@g.Name</a></td><td>@g.Description</td><td>@g.Count</td></tr>
+    <tr><td><a asp-page="/Genres/Info" asp-route-genre="@g.Name">@g.Name</a></td><td>@g.Description</td><td>@g.Count</td><td><a asp-page="./Details" asp-route-id="@g.Id" class="btn btn-sm btn-outline-primary">Деталі</a> <a asp-page="./Edit" asp-route-id="@g.Id" class="btn btn-sm btn-outline-secondary">Редагувати</a> <a asp-page="./Delete" asp-route-id="@g.Id" class="btn btn-sm btn-outline-danger">Видалити</a></td></tr>
 }
 </tbody>
 </table></div>

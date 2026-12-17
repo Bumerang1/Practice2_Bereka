@@ -6,6 +6,7 @@
 <h1 class="mb-4">Редагувати фільм</h1>
 <div class="card p-4">
     <form method="post" asp-route-id="@Model.MovieId" novalidate>
+        <input asp-for="VersionToken" type="hidden" />
         <partial name="_Form" model="Model" />
     </form>
 </div>

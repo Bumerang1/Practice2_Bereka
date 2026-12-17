@@ -70,6 +70,11 @@ ALTER TABLE [Movies] ADD [CreatedAt] datetime2 NULL DEFAULT (SYSUTCDATETIME());
 INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
 VALUES (N'20261217171342_AddCreatedAt', N'9.0.11');
 
+ALTER TABLE [Movies] ADD [RowVersion] rowversion NULL;
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20261217172737_AddRowVersion', N'9.0.11');
+
 COMMIT;
 GO
 

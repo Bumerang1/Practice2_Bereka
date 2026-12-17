@@ -1,0 +1,8 @@
+@model MovieCatalog.Pages.Genres.GenreFormModel
+<div asp-validation-summary="All" class="text-danger"></div>
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="Input.Name" class="form-label"></label><input asp-for="Input.Name" class="form-control" /><span asp-validation-for="Input.Name" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Input.Description" class="form-label"></label><textarea asp-for="Input.Description" class="form-control" rows="3"></textarea><span asp-validation-for="Input.Description" class="text-danger"></span></div>
+</div>
+<div class="mt-3"><button class="btn btn-gold" type="submit">Зберегти</button>
+<a asp-page="./Info" asp-route-genre="" class="btn btn-outline-secondary">Скасувати</a></div>

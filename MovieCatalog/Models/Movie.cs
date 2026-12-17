@@ -8,7 +8,10 @@ public class Movie
 {
     [BindNever]
     public int Id { get; set; }
+    [BindNever]
     public DateTime? CreatedAt { get; set; }
+    [Timestamp, BindNever]
+    public byte[]? RowVersion { get; set; }
 
     [Display(Name = "Назва")]
     [Required(ErrorMessage = "Введіть назву фільму.")]
@@ -46,6 +49,7 @@ public class Movie
 
     [Display(Name = "Дата прем'єри (необов'язково)")]
     [DataType(DataType.Date)]
+    [DisplayFormat(DataFormatString = "{0:dd.MM.yyyy}")]
     [NotInFuture(ErrorMessage = "Дата прем'єри не може бути в майбутньому.")]
     public DateTime? PremiereDate { get; set; }
 }

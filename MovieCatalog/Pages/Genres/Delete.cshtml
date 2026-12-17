@@ -1,0 +1,14 @@
+@page "{id:int}"
+@model MovieCatalog.Pages.Genres.DeleteModel
+@{ ViewData["Title"] = "Видалити жанр"; }
+<h1 class="mb-4">Видалити жанр</h1>
+<div class="card p-4">
+    <div class="alert alert-warning">Цю дію неможливо скасувати.</div>
+    <h2 class="h4">@Model.Genre.Name</h2><p>Пов'язаних фільмів: @Model.MovieCount</p>
+    @if (Model.MovieCount > 0) { <div class="alert alert-danger">Неможливо видалити жанр, до якого належать фільми.</div> }
+    <form method="post" asp-route-id="@Model.Genre.Id">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        @if (Model.MovieCount == 0) { <button class="btn btn-danger" type="submit">Видалити</button> }
+        <a asp-page="./Info" asp-route-genre="" class="btn btn-outline-secondary">Скасувати</a>
+    </form>
+</div>

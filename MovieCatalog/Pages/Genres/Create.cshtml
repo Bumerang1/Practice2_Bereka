@@ -1,0 +1,10 @@
+@page
+@model MovieCatalog.Pages.Genres.CreateModel
+@{ ViewData["Title"] = "Додати жанр"; }
+<h1 class="mb-4">Додати жанр</h1>
+<div class="card p-4">
+<form method="post" novalidate>
+    <partial name="_GenreForm" model="Model" />
+</form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
